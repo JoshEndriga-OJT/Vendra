@@ -40,10 +40,19 @@ const products: [string, string, string, number, number | null, boolean, boolean
   ["tip-repair-kit", "accessories", "Tip Repair Kit", 399, null, false, false, "Shaper, scuffer and spare tips for basic maintenance."],
 ];
 
+// Free-to-use photos from pexels.com. Products without one use the drawings in public/seed.
+const photos: Record<string, string> = {
+  "maple-playing-cue": "https://images.pexels.com/photos/6504667/pexels-photo-6504667.jpeg?auto=compress&cs=tinysrgb&w=900",
+  "break-cue": "https://images.pexels.com/photos/36186302/pexels-photo-36186302.jpeg?auto=compress&cs=tinysrgb&w=900",
+  "pool-ball-set": "https://images.pexels.com/photos/7403780/pexels-photo-7403780.jpeg?auto=compress&cs=tinysrgb&w=900",
+  "triangle-rack": "https://images.pexels.com/photos/6253975/pexels-photo-6253975.jpeg?auto=compress&cs=tinysrgb&w=900",
+  "cue-chalk-pack": "https://images.pexels.com/photos/31616783/pexels-photo-31616783.jpeg?auto=compress&cs=tinysrgb&w=900",
+};
+
 const sections: { type: SectionType; contentJson: object }[] = [
   {
     type: "hero",
-    contentJson: {"heading": "Gear up for your next rack", "subheading": "Cues, chalk, balls and table accessories for casual and serious players.", "buttonLabel": "Shop now", "buttonLink": "/products", "backgroundImageUrl": "/seed/billiards-hero.svg"},
+    contentJson: {"heading": "Gear up for your next rack", "subheading": "Cues, chalk, balls and table accessories for casual and serious players.", "buttonLabel": "Shop now", "buttonLink": "/products", "backgroundImageUrl": "https://images.pexels.com/photos/7403778/pexels-photo-7403778.jpeg?auto=compress&cs=tinysrgb&w=1600"},
   },
   {
     type: "featured_products",
@@ -55,7 +64,7 @@ const sections: { type: SectionType; contentJson: object }[] = [
   },
   {
     type: "about_split",
-    contentJson: {"heading": "Built for the table", "bodyText": "From the opening break to the final eight ball.\nSimple gear, fair prices and honest descriptions.", "imageUrl": "/seed/billiards-about.svg", "imagePosition": "right", "buttonLabel": "See the catalog", "buttonLink": "/products"},
+    contentJson: {"heading": "Built for the table", "bodyText": "From the opening break to the final eight ball.\nSimple gear, fair prices and honest descriptions.", "imageUrl": "https://images.pexels.com/photos/6254491/pexels-photo-6254491.jpeg?auto=compress&cs=tinysrgb&w=1200", "imagePosition": "right", "buttonLabel": "See the catalog", "buttonLink": "/products"},
   },
 ];
 
@@ -90,7 +99,7 @@ async function main() {
     }
     for (const [slug, category, name, price, compareAtPrice, isFeatured, inStock, description] of products) {
       await db.product.create({
-        data: { slug, categoryId: ids[category], name, price, compareAtPrice, isFeatured, inStock, description, imageUrl: `/seed/${slug}.svg` },
+        data: { slug, categoryId: ids[category], name, price, compareAtPrice, isFeatured, inStock, description, imageUrl: photos[slug] ?? `/seed/${slug}.svg` },
       });
     }
   }
