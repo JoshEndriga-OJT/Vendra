@@ -15,8 +15,8 @@ function adminCredentials() {
   const password = process.env.ADMIN_PASSWORD || "";
   const isLocal = ["localhost", "127.0.0.1", "[::1]"].includes(new URL(connectionString!).hostname);
   if (!email && !password && isLocal) return LOCAL_ADMIN;
-  if (!email || password.length < 10 || password === LOCAL_ADMIN.password) {
-    throw new Error("Set ADMIN_EMAIL and a private ADMIN_PASSWORD (10+ characters) for a non-local database");
+  if (!email || password.length < 6 || password === LOCAL_ADMIN.password) {
+    throw new Error("Set ADMIN_EMAIL and a private ADMIN_PASSWORD (6+ characters) for a non-local database");
   }
   return { email, password };
 }
