@@ -22,40 +22,40 @@ function adminCredentials() {
 }
 
 const categories = [
-  { slug: "apparel", name: "Apparel", description: "Everyday wear" },
-  { slug: "home-living", name: "Home & Living", description: "Pieces for your space" },
-  { slug: "accessories", name: "Accessories", description: "Carry and wear" },
+  { slug: "cues", name: "Cues", description: "Playing and break cues" },
+  { slug: "balls-table", name: "Balls & Table", description: "Ball sets and table care" },
+  { slug: "accessories", name: "Accessories", description: "Chalk, gloves, cases and tip care" },
 ];
 
 // [slug, category, name, price, compareAtPrice, featured, inStock, description]
 const products: [string, string, string, number, number | null, boolean, boolean, string][] = [
-  ["classic-cotton-tee", "apparel", "Classic Cotton Tee", 449, 599, true, true, "Soft, breathable 100% cotton tee with a relaxed fit."],
-  ["everyday-hoodie", "apparel", "Everyday Hoodie", 1299, null, true, true, "Midweight fleece hoodie for cool evenings."],
-  ["linen-button-shirt", "apparel", "Linen Button Shirt", 999, null, false, true, "Light linen blend that stays comfortable in the heat."],
-  ["ceramic-mug", "home-living", "Stoneware Coffee Mug", 349, null, true, true, "350 ml glazed stoneware mug, microwave safe."],
-  ["scented-candle", "home-living", "Soy Wax Candle", 399, 499, false, true, "Hand-poured soy candle with about 40 hours of burn time."],
-  ["desk-lamp", "home-living", "Minimal Desk Lamp", 1599, 1899, true, true, "Adjustable lamp with warm white light."],
-  ["canvas-tote", "accessories", "Canvas Tote Bag", 299, null, true, true, "Heavy canvas tote with an inside pocket."],
-  ["leather-wallet", "accessories", "Slim Leather Wallet", 899, 1099, false, true, "Holds six cards and folded bills."],
-  ["steel-bottle", "accessories", "Insulated Steel Bottle", 749, null, false, false, "600 ml bottle that keeps drinks cold for 24 hours."],
+  ["maple-playing-cue", "cues", "Maple Playing Cue", 2499, 2999, true, true, "58-inch two-piece maple cue with a smooth taper for everyday play."],
+  ["break-cue", "cues", "Power Break Cue", 2999, null, true, true, "Stiff two-piece break cue with a hard tip for a solid opening shot."],
+  ["pool-ball-set", "balls-table", "Pool Ball Set", 1899, null, true, true, "16-piece set: 15 numbered balls and one cue ball."],
+  ["triangle-rack", "balls-table", "Triangle Rack", 249, null, false, true, "Sturdy triangle rack for eight-ball setups."],
+  ["table-brush", "balls-table", "Table Cloth Brush", 329, null, false, true, "Soft bristles that lift chalk dust without pulling the cloth."],
+  ["cue-chalk-pack", "accessories", "Cue Chalk (12 pieces)", 180, 220, true, true, "A box of twelve blue chalk cubes."],
+  ["billiard-glove", "accessories", "Billiard Glove", 199, null, false, true, "Three-finger stretch glove for a smoother bridge."],
+  ["cue-case", "accessories", "Hard Cue Case", 1299, 1499, false, true, "Padded hard case that holds one butt and two shafts."],
+  ["tip-repair-kit", "accessories", "Tip Repair Kit", 399, null, false, false, "Shaper, scuffer and spare tips for basic maintenance."],
 ];
 
 const sections: { type: SectionType; contentJson: object }[] = [
   {
     type: "hero",
-    contentJson: { heading: "Good things for everyday living", subheading: "Thoughtfully picked apparel, home pieces and accessories.", buttonLabel: "Shop now", buttonLink: "/products", backgroundImageUrl: "/seed/hero.svg" },
+    contentJson: {"heading": "Gear up for your next rack", "subheading": "Cues, chalk, balls and table accessories for casual and serious players.", "buttonLabel": "Shop now", "buttonLink": "/products", "backgroundImageUrl": "/seed/billiards-hero.svg"},
   },
   {
     type: "featured_products",
-    contentJson: { sectionTitle: "Featured picks", sectionSubtitle: "What customers are loving right now", maxItems: 4 },
+    contentJson: {"sectionTitle": "Featured gear", "sectionSubtitle": "Popular picks for your next game", "maxItems": 4},
   },
   {
     type: "promo_banner",
-    contentJson: { badgeText: "Limited", headline: "Payday sale", description: "Mention this code in your order notes.", codeText: "PAYDAY10", buttonLabel: "Browse deals", buttonLink: "/products" },
+    contentJson: {"badgeText": "Limited", "headline": "Rack up savings", "description": "Sample promo: mention this code in your order notes.", "codeText": "RACK10", "buttonLabel": "Browse gear", "buttonLink": "/products"},
   },
   {
     type: "about_split",
-    contentJson: { heading: "Made to be used", bodyText: "We choose items that hold up to daily life.\nSimple design, fair prices, and honest descriptions.", imageUrl: "/seed/about.svg", imagePosition: "right", buttonLabel: "See the catalog", buttonLink: "/products" },
+    contentJson: {"heading": "Built for the table", "bodyText": "From the opening break to the final eight ball.\nSimple gear, fair prices and honest descriptions.", "imageUrl": "/seed/billiards-about.svg", "imagePosition": "right", "buttonLabel": "See the catalog", "buttonLink": "/products"},
   },
 ];
 
@@ -72,13 +72,13 @@ async function main() {
     update: {},
     create: {
       id: 1,
-      storeName: "Vendra",
-      announcementText: "Free delivery on orders over ₱1,500 within Metro Manila",
+      storeName: "Corner Pocket Billiards",
+      announcementText: "Demo store: orders are not processed or fulfilled",
+      footerText: "Demo store for portfolio use. Orders are not processed or fulfilled.",
+      contactEmail: "hello@example.com",
+      contactPhone: "",
       announcementEnabled: true,
       currency: "PHP",
-      contactEmail: "hello@example.com",
-      contactPhone: "+63 900 000 0000",
-      footerText: "A Vendra demo store.",
     },
   });
 

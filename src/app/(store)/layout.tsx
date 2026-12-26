@@ -18,8 +18,8 @@ export default async function StoreLayout({ children }: { children: React.ReactN
         <p className="bg-slate-900 px-4 py-2 text-center text-sm text-white">{s.announcementText}</p>
       )}
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur">
-        <div className="wrap flex h-16 items-center gap-6">
-          <Link href="/" className="mr-auto flex min-w-0 items-center gap-2 text-lg font-bold">
+        <div className="wrap flex h-16 items-center gap-3 sm:gap-6">
+          <Link href="/" className="mr-auto flex min-w-0 items-center gap-2 text-base font-bold sm:text-lg">
             {s.logoUrl && <img src={s.logoUrl} alt="" className="size-8 rounded object-contain" />}
             <span className="truncate">{s.storeName}</span>
           </Link>
