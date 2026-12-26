@@ -1,0 +1,123 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+}
+
+enum SectionType {
+  hero
+  featured_products
+  promo_banner
+  about_split
+}
+
+enum PaymentMethod {
+  COD
+  BANK_TRANSFER
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         Role     @default(ADMIN)
+  createdAt    DateTime @default(now())
+}
+
+/// Singleton row (id = 1)
+model StoreSettings {
+  id                  Int     @id @default(1)
+  storeName           String  @default("Vendra")
+  logoUrl             String  @default("")
+  announcementText    String  @default("")
+  announcementEnabled Boolean @default(false)
+  currency            String  @default("PHP")
+  contactEmail        String  @default("")
+  contactPhone        String  @default("")
+  footerText          String  @default("")
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  description String    @default("")
+  sortOrder   Int       @default(0)
+  products    Product[]
+}
+
+model Product {
+  id             String      @id @default(cuid())
+  categoryId     String
+  category       Category    @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  name           String
+  slug           String      @unique
+  description    String      @default("")
+  price          Decimal     @db.Decimal(12, 2)
+  compareAtPrice Decimal?    @db.Decimal(12, 2)
+  imageUrl       String      @default("")
+  inStock        Boolean     @default(true)
+  isFeatured     Boolean     @default(false)
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  orderItems     OrderItem[]
+
+  @@index([categoryId])
+}
+
+model PageSection {
+  id          String      @id @default(cuid())
+  type        SectionType
+  sortOrder   Int
+  isEnabled   Boolean     @default(true)
+  contentJson Json
+  updatedAt   DateTime    @updatedAt
+}
+
+model Order {
+  id              String        @id @default(cuid())
+  orderCode       String        @unique
+  customerName    String
+  customerEmail   String
+  customerPhone   String
+  shippingAddress String
+  paymentMethod   PaymentMethod
+  status          OrderStatus   @default(PENDING)
+  /// Currency at the time of purchase
+  currency        String
+  totalAmount     Decimal       @db.Decimal(14, 2)
+  notes           String        @default("")
+  createdAt       DateTime      @default(now())
+  items           OrderItem[]
+
+  @@index([status, createdAt])
+}
+
+/// Name and price are snapshots so order history survives product edits and deletes.
+model OrderItem {
+  id          String   @id @default(cuid())
+  orderId     String
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId   String?
+  product     Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  productName String
+  unitPrice   Decimal  @db.Decimal(12, 2)
+  quantity    Int
+
+  @@index([orderId])
+}
