@@ -20,7 +20,7 @@ npm run dev               # http://localhost:3000
 
 | Name | Purpose |
 | --- | --- |
-| `DATABASE_URL` | Pooled connection used at runtime |
+| `DATABASE_URL` | Database connection. `DATABASE_URL_POOLED`, if set, is used at runtime instead |
 | `DIRECT_URL` | Direct connection for migrations and seed (optional; falls back to `DATABASE_URL`) |
 | `SESSION_SECRET` | Signs admin sessions, 32+ characters (`openssl rand -base64 32`) |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Admin created by the seed. Required for non-local databases |
@@ -40,13 +40,13 @@ These are public, so the seed refuses to use this password on a non-local databa
 
 ## Deploy to Vercel
 
-1. Create a PostgreSQL database (for example Neon) and copy both the pooled and direct URLs.
-2. Import this repository in Vercel.
-3. Add `DATABASE_URL`, `DIRECT_URL` and `SESSION_SECRET` in the project's environment variables.
-4. From your machine, with `.env` pointing at the production database and your own `ADMIN_EMAIL` / `ADMIN_PASSWORD` set, run `npm run db:deploy` then `npm run db:seed`.
-5. Deploy. `postinstall` regenerates Prisma Client on every build.
+1. Import this repository in Vercel and add a PostgreSQL database (for example Prisma Postgres from the Marketplace).
+2. In the project's environment variables, set `SESSION_SECRET`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` for Production. Check that `DATABASE_URL` exists. Prisma Postgres adds it, plus `DATABASE_URL_POOLED`, which the app uses when present. With other providers, set `DATABASE_URL` (pooled) and `DIRECT_URL` (direct).
+3. Keep "Enable access to System Environment Variables" turned on, then deploy.
 
-Run `npm run db:deploy` again whenever you add a migration. Use a separate database for preview deployments.
+Production builds run `vercel-build`, which applies migrations and seeds the database before `next build`. A failure there fails the deployment. Seeding never overwrites existing rows, but if you delete every category or every homepage section, the samples return on the next deploy.
+
+Preview builds skip both steps. Point previews at a separate database that you migrate yourself.
 
 ## Structure
 
